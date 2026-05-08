@@ -1,0 +1,79 @@
+<mvc:View
+    controllerName="zc4.sd.dflow.zc4sddflow.controller.DocumentFlow"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:commons="sap.suite.ui.commons">
+
+    <m:Page id="page" title="SD Document Flow">
+        <m:content>
+
+            <m:Toolbar>
+                <m:Label text="문서번호" />
+                <m:Input
+                    id="docNoInput"
+                    width="16rem"
+                    placeholder="견적/판매오더/납품문서 번호"
+                    submit=".onSearch" />
+                <m:Button
+                    text="조회"
+                    type="Emphasized"
+                    press=".onSearch" />
+            </m:Toolbar>
+
+            <m:Panel
+                headerText="Document Flow"
+                width="100%">
+
+                <commons:ProcessFlow
+                    id="processFlow"
+                    lanes="{flow>/lanes}"
+                    nodes="{flow>/nodes}"
+                    nodePress=".onNodePressed"
+                    wheelZoomable="false">
+
+                    <commons:lanes>
+                        <commons:ProcessFlowLaneHeader
+                            laneId="{flow>laneId}"
+                            iconSrc="{flow>iconSrc}"
+                            text="{flow>text}"
+                            position="{flow>position}" />
+                    </commons:lanes>
+
+                    <commons:nodes>
+                        <commons:ProcessFlowNode
+                            nodeId="{flow>nodeId}"
+                            laneId="{flow>laneId}"
+                            title="{flow>title}"
+                            titleAbbreviation="{flow>titleAbbreviation}"
+                            children="{flow>children}"
+                            state="{flow>state}"
+                            stateText="{flow>stateText}"
+                            texts="{flow>texts}" />
+                    </commons:nodes>
+
+                </commons:ProcessFlow>
+            </m:Panel>
+
+            <m:Panel
+                headerText="선택 문서 상세"
+                visible="{= !!${selected>/DocNo} }">
+
+                <m:ObjectListItem
+                    title="{selected>/Title}"
+                    number="{selected>/Amount}"
+                    numberUnit="{selected>/Currency}">
+
+                    <m:attributes>
+                        <m:ObjectAttribute title="문서유형" text="{selected>/DocType}" />
+                        <m:ObjectAttribute title="문서번호" text="{selected>/DocNo}" />
+                        <m:ObjectAttribute title="고객번호" text="{selected>/Kunnr}" />
+                        <m:ObjectAttribute title="고객명" text="{selected>/CustomerName}" />
+                        <m:ObjectAttribute title="상태" text="{selected>/StateText}" />
+                    </m:attributes>
+
+                </m:ObjectListItem>
+            </m:Panel>
+
+        </m:content>
+    </m:Page>
+</mvc:View>
